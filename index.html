@@ -4,6 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HeptaFit Academia | Força • Foco • Evolução</title>
+    <meta name="description" content="Não é apenas uma academia. É uma revolução! Musculação, FitDance, Ritmos, Funcional e Jiu-Jitsu no Parque América, Rio Grande da Serra - SP. Planos a partir de R$ 50,00/mês.">
+
+    <!-- Open Graph / Compartilhamento WhatsApp & Redes Sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="HeptaFit Academia">
+    <meta property="og:title" content="HeptaFit Academia | Força • Foco • Evolução">
+    <meta property="og:description" content="Musculação, FitDance, Ritmos, Funcional e Jiu-Jitsu no Parque América, Rio Grande da Serra - SP. Aceitamos Wellhub, TotalPass e Gurupass.">
+    <meta property="og:image" content="mascote-h7.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HeptaFit Academia | Força • Foco • Evolução">
+    <meta name="twitter:description" content="Planos a partir de R$ 50,00/mês no Parque América, Rio Grande da Serra - SP.">
+    <meta name="twitter:image" content="mascote-h7.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
@@ -40,11 +54,11 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(10, 12, 10, 0.92);
+            background: rgba(10, 12, 10, 0.94);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(57, 255, 20, 0.15);
             z-index: 1000;
-            padding: 15px 5%;
+            padding: 14px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -91,13 +105,13 @@
         nav ul {
             display: flex;
             list-style: none;
-            gap: 20px;
+            gap: 18px;
         }
 
         nav a {
             color: var(--text-light);
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             transition: color 0.3s;
         }
@@ -106,20 +120,97 @@
             color: var(--neon-green);
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
         .btn-nav {
             background-color: var(--neon-green);
             color: #000;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 6px;
             font-weight: 800;
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             transition: transform 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
         }
 
         .btn-nav:hover {
             transform: translateY(-2px);
             box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid rgba(57, 255, 20, 0.35);
+            color: var(--neon-green);
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+        }
+
+        .menu-toggle:hover {
+            background: var(--neon-green);
+            color: #000;
+        }
+
+        /* Mobile Drawer Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 71px;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 15, 11, 0.98);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(57, 255, 20, 0.3);
+            padding: 20px 5% 26px;
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.75);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: border-color 0.25s, color 0.25s;
+        }
+
+        .mobile-menu a:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .mobile-menu .mobile-cta {
+            background: var(--neon-green);
+            color: #000;
+            font-weight: 900;
+            justify-content: center;
+            margin-top: 6px;
+            border: none;
         }
 
         /* Hero Section */
@@ -135,7 +226,7 @@
 
         .hero-bg-mascot {
             position: absolute;
-            right: 22%;
+            right: 23%;
             bottom: -40px;
             width: 340px;
             max-width: 45vw;
@@ -154,7 +245,7 @@
             z-index: 1;
             width: 100%;
             display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.75fr);
+            grid-template-columns: minmax(0, 1.32fr) minmax(305px, 0.78fr);
             gap: 40px;
             align-items: center;
         }
@@ -309,7 +400,7 @@
             line-height: 1;
         }
 
-        /* Flâmula / Tela HUD Cyborg de Avisos */
+        /* Flâmula / Tela HUD Cyborg de Avisos & Próxima Aula */
         .cyborg-banner-wrap {
             display: flex;
             justify-content: flex-end;
@@ -319,10 +410,9 @@
         .cyborg-flamula {
             position: relative;
             width: 100%;
-            max-width: 340px;
-            min-height: 455px;
-            background:
-                linear-gradient(180deg, rgba(16, 22, 16, 0.95) 0%, rgba(10, 14, 10, 0.98) 100%);
+            max-width: 360px;
+            min-height: 515px;
+            background: linear-gradient(180deg, rgba(16, 22, 16, 0.96) 0%, rgba(10, 14, 10, 0.99) 100%);
             border: 1px solid rgba(57, 255, 20, 0.45);
             border-top: 3px solid var(--neon-green);
             clip-path: polygon(
@@ -332,12 +422,13 @@
                 50% 100%,
                 0 calc(100% - 42px)
             );
-            padding: 24px 22px 66px;
-            box-shadow: 0 0 30px rgba(57, 255, 20, 0.12), inset 0 0 24px rgba(57, 255, 20, 0.05);
+            padding: 20px 20px 64px;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.14), inset 0 0 24px rgba(57, 255, 20, 0.05);
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 12px;
         }
 
         .cyborg-flamula::before {
@@ -357,39 +448,74 @@
 
         .cyborg-mascot-watermark {
             position: absolute;
-            right: -18px;
-            bottom: 24px;
-            width: 175px;
-            height: 250px;
+            right: -16px;
+            bottom: 20px;
+            width: 185px;
+            height: 265px;
             background: url('mascote-h7.png') center top / cover no-repeat;
-            opacity: 0.22;
+            opacity: 0.24;
             filter: contrast(1.15) drop-shadow(0 0 10px rgba(57, 255, 20, 0.25));
             pointer-events: none;
             z-index: 0;
-            mask-image: linear-gradient(to top, transparent 0%, black 25%, black 85%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to top, transparent 0%, black 25%, black 85%, transparent 100%);
+            mask-image: linear-gradient(to top, transparent 0%, black 24%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, transparent 0%, black 24%, black 85%, transparent 100%);
         }
 
-        .hud-top {
+        .hud-header-hero {
             position: relative;
             z-index: 3;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 12px;
             padding-bottom: 12px;
             border-bottom: 1px solid rgba(57, 255, 20, 0.22);
-            margin-bottom: 18px;
+        }
+
+        .hud-mascot-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            border: 2px solid var(--neon-green);
+            background: #0d140d url('mascote-h7.png') center 12% / cover no-repeat;
+            box-shadow: 0 0 14px rgba(57, 255, 20, 0.35);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hud-mascot-avatar::after {
+            content: "H7";
+            position: absolute;
+            bottom: 2px;
+            right: 4px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--neon-green);
+            text-shadow: 0 1px 4px #000;
+        }
+
+        .hud-header-info {
+            flex: 1;
+            min-width: 0;
         }
 
         .hud-status {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.72rem;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 0.7rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
             color: var(--neon-green);
+        }
+
+        .hud-status-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .hud-dot {
@@ -406,49 +532,112 @@
             50% { opacity: 0.45; transform: scale(0.85); }
         }
 
-        .hud-code {
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: var(--text-muted);
+        .hud-sublabel {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* Bloco Dinâmico: Aula Agora / Próxima Aula */
+        .hud-live-class {
+            position: relative;
+            z-index: 3;
+            background: rgba(57, 255, 20, 0.08);
+            border: 1px solid rgba(57, 255, 20, 0.38);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .live-class-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .live-badge {
+            font-size: 0.65rem;
+            font-weight: 900;
             letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--neon-green);
+            color: #000;
+        }
+
+        .live-badge.now {
+            background: #ff3b30;
+            color: #fff;
+            animation: pulseDot 1.4s infinite;
+        }
+
+        .live-grade-link {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .live-grade-link:hover {
+            text-decoration: underline;
+        }
+
+        .live-class-title {
+            font-size: 0.92rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--text-light);
+            line-height: 1.25;
+        }
+
+        .live-class-meta {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
         .hud-screen {
             position: relative;
             z-index: 3;
-            background: rgba(8, 11, 8, 0.78);
+            background: rgba(8, 11, 8, 0.8);
             border: 1px solid rgba(57, 255, 20, 0.2);
             border-radius: 10px;
-            padding: 18px 16px;
-            margin-bottom: 16px;
+            padding: 15px 14px;
         }
 
         .hud-tag {
             display: inline-block;
-            font-size: 0.68rem;
+            font-size: 0.65rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.2px;
             color: #000;
             background: var(--neon-green);
-            padding: 3px 9px;
+            padding: 2px 8px;
             border-radius: 4px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .hud-title {
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             font-weight: 900;
             text-transform: uppercase;
             color: var(--text-light);
             line-height: 1.25;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .hud-text {
-            font-size: 0.85rem;
+            font-size: 0.81rem;
             color: var(--text-muted);
-            line-height: 1.5;
+            line-height: 1.45;
         }
 
         .hud-controls {
@@ -466,7 +655,7 @@
         }
 
         .hud-step-btn {
-            width: 24px;
+            width: 22px;
             height: 6px;
             border: none;
             border-radius: 99px;
@@ -476,7 +665,7 @@
         }
 
         .hud-step-btn.active {
-            width: 34px;
+            width: 32px;
             background: var(--neon-green);
             box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
         }
@@ -486,10 +675,10 @@
             border: 1px solid rgba(57, 255, 20, 0.4);
             color: var(--neon-green);
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
             text-transform: uppercase;
-            padding: 6px 11px;
+            padding: 6px 10px;
             border-radius: 6px;
             cursor: pointer;
             display: inline-flex;
@@ -581,6 +770,83 @@
         .card-mod p {
             color: var(--text-muted);
             font-size: 0.92rem;
+        }
+
+        /* Galeria de Fotos da Academia */
+        .gallery-section {
+            background: #0c0f0c;
+            border-top: 1px solid #192119;
+            border-bottom: 1px solid #192119;
+        }
+
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            position: relative;
+            height: 270px;
+            border-radius: 14px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(57, 255, 20, 0.16), transparent 55%),
+                linear-gradient(145deg, #151c15, #0d110d);
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.35s, border-color 0.35s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-green);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(6, 9, 6, 0.92) 0%, rgba(6, 9, 6, 0.25) 55%, transparent 100%);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .gallery-tag {
+            display: inline-block;
+            width: fit-content;
+            background: rgba(57, 255, 20, 0.14);
+            border: 1px solid rgba(57, 255, 20, 0.4);
+            color: var(--neon-green);
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
 
         /* Planos e Valores */
@@ -966,7 +1232,7 @@
             color: var(--neon-green);
         }
 
-        /* Avaliações / Depoimentos (Estilo Referência 1) */
+        /* Avaliações / Depoimentos */
         .reviews-section {
             position: relative;
             background: #0b0e0b;
@@ -982,7 +1248,7 @@
             width: 240px;
             height: 320px;
             background: url('mascote-h7.png') center top / cover no-repeat;
-            opacity: 0.07;
+            opacity: 0.08;
             pointer-events: none;
             mask-image: linear-gradient(to top, transparent 0%, black 30%, black 85%, transparent 100%);
             -webkit-mask-image: linear-gradient(to top, transparent 0%, black 30%, black 85%, transparent 100%);
@@ -1076,7 +1342,7 @@
             font-weight: 600;
         }
 
-        /* Localização e Contato em 2 Colunas (Estilo Referência 2) */
+        /* Localização e Contato em 2 Colunas */
         .location-grid {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -1233,6 +1499,85 @@
             filter: invert(92%) hue-rotate(85deg) saturate(1.1) contrast(0.95);
         }
 
+        /* Perguntas Frequentes (FAQ) */
+        .faq-section {
+            position: relative;
+            background: #0c100c;
+            border-top: 1px solid #192119;
+            overflow: hidden;
+        }
+
+        .faq-mascot-watermark {
+            position: absolute;
+            left: -20px;
+            bottom: -25px;
+            width: 220px;
+            height: 300px;
+            background: url('mascote-h7.png') center top / cover no-repeat;
+            opacity: 0.07;
+            pointer-events: none;
+            mask-image: linear-gradient(to top, transparent 0%, black 28%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, transparent 0%, black 28%, black 85%, transparent 100%);
+        }
+
+        .faq-list {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .faq-item[open] {
+            border-color: rgba(57, 255, 20, 0.45);
+        }
+
+        .faq-item summary {
+            list-style: none;
+            padding: 20px 24px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            color: var(--text-light);
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary i {
+            color: var(--neon-green);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-item[open] summary i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 24px 20px;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            border-top: 1px dashed #222b22;
+            padding-top: 14px;
+        }
+
         /* Floating WhatsApp */
         .whatsapp-float {
             position: fixed;
@@ -1284,6 +1629,16 @@
             color: var(--neon-green);
         }
 
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+        }
+
         @media (max-width: 960px) {
             .hero-layout {
                 grid-template-columns: 1fr;
@@ -1295,8 +1650,8 @@
 
             .cyborg-flamula {
                 max-width: 100%;
-                min-height: 290px;
-                padding: 20px 20px 56px;
+                min-height: 360px;
+                padding: 20px 20px 58px;
             }
 
             .hero-bg-mascot {
@@ -1309,16 +1664,17 @@
         }
 
         @media (max-width: 768px) {
-            nav {
-                display: none;
-            }
-
             .estrutura-list {
                 grid-template-columns: 1fr;
             }
 
             .location-actions {
                 grid-template-columns: 1fr;
+            }
+
+            .btn-nav {
+                padding: 9px 12px;
+                font-size: 0.76rem;
             }
         }
     </style>
@@ -1338,14 +1694,34 @@
             <ul>
                 <li><a href="#inicio">Início</a></li>
                 <li><a href="#modalidades">Modalidades</a></li>
+                <li><a href="#estrutura-fotos">Estrutura</a></li>
                 <li><a href="#planos">Planos</a></li>
                 <li><a href="#aulas-coletivas">Aulas Coletivas</a></li>
                 <li><a href="#avaliacoes">Avaliações</a></li>
                 <li><a href="#localizacao">Localização</a></li>
+                <li><a href="#faq">Dúvidas</a></li>
             </ul>
         </nav>
-        <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-nav">MATRICULE-SE</a>
+        <div class="header-actions">
+            <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-nav">MATRICULE-SE</a>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
     </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+        <a href="#inicio" onclick="closeMobileMenu()"><span>Início</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#modalidades" onclick="closeMobileMenu()"><span>Modalidades</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#estrutura-fotos" onclick="closeMobileMenu()"><span>Estrutura & Galeria</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#planos" onclick="closeMobileMenu()"><span>Planos & Valores</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#aulas-coletivas" onclick="closeMobileMenu()"><span>Grade de Aulas Coletivas</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#avaliacoes" onclick="closeMobileMenu()"><span>Avaliações 5.0</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#localizacao" onclick="closeMobileMenu()"><span>Localização & Contato</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#faq" onclick="closeMobileMenu()"><span>Perguntas Frequentes</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="mobile-cta">MATRICULAR ONLINE AGORA</a>
+    </div>
 
     <!-- Hero -->
     <section id="inicio" class="hero">
@@ -1406,16 +1782,35 @@
                 </div>
             </div>
 
-            <!-- Flâmula / Tela HUD Cyborg de Avisos -->
-            <aside class="cyborg-banner-wrap" aria-label="Avisos importantes HeptaFit">
+            <!-- Flâmula / Tela HUD Cyborg de Avisos & Próxima Aula -->
+            <aside class="cyborg-banner-wrap" aria-label="Painel H7 de avisos e próxima aula">
                 <div class="cyborg-flamula">
                     <div class="cyborg-mascot-watermark" aria-hidden="true"></div>
 
-                    <div class="hud-top">
-                        <span class="hud-status"><span class="hud-dot"></span> H7-HUD // AVISOS</span>
-                        <span class="hud-code" id="hudCounter">01 / 03</span>
+                    <div class="hud-header-hero">
+                        <div class="hud-mascot-avatar" title="Mascote HeptaFit H7"></div>
+                        <div class="hud-header-info">
+                            <div class="hud-status">
+                                <span class="hud-status-left"><span class="hud-dot"></span> H7-HUD // SISTEMA</span>
+                                <span id="hudCounter">01 / 03</span>
+                            </div>
+                            <div class="hud-sublabel">Central de Avisos & Aulas</div>
+                        </div>
                     </div>
 
+                    <!-- Módulo Dinâmico: Aula Acontecendo Agora / Próxima Aula -->
+                    <div class="hud-live-class" id="hudLiveClassBox">
+                        <div class="live-class-top">
+                            <span class="live-badge" id="liveClassBadge">PRÓXIMA AULA</span>
+                            <a href="#aulas-coletivas" class="live-grade-link">
+                                Ver Grade <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="live-class-title" id="liveClassTitle">Carregando programação...</div>
+                        <div class="live-class-meta" id="liveClassMeta">Confira os horários das aulas coletivas</div>
+                    </div>
+
+                    <!-- Tela Rotativa de Avisos Importantes -->
                     <div class="hud-screen">
                         <span class="hud-tag" id="hudTag">FUNCIONAMENTO</span>
                         <div class="hud-title" id="hudTitle">SEG A SEX DAS 06H ÀS 23H</div>
@@ -1468,6 +1863,53 @@
                 <i class="fa-solid fa-hand-fist"></i>
                 <h3>Jiu-Jitsu (Kids e Adulto)</h3>
                 <p>Disciplina, defesa pessoal, autocontrole e condicionamento físico intenso com turmas para crianças e adultos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Fotos da Estrutura -->
+    <section id="estrutura-fotos" class="gallery-section">
+        <div class="section-header">
+            <span class="eyebrow">CONHEÇA O ESPAÇO</span>
+            <h2>ESTRUTURA <span>HEPTAFIT</span></h2>
+            <p>Ambiente moderno, iluminação neon e espaço preparado para musculação, funcional, dança e lutas</p>
+        </div>
+
+        <div class="grid-gallery">
+            <div class="gallery-card">
+                <img src="foto-fachada.jpg" alt="Fachada HeptaFit Academia" onerror="this.style.display='none'">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Unidade Parque América</span>
+                    <h3>Fachada H7</h3>
+                    <p>Fácil acesso na Rua Pacaembu, 990</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="foto-musculacao.jpg" alt="Área de Musculação HeptaFit" onerror="this.style.display='none'">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Salão Principal</span>
+                    <h3>Musculação Completa</h3>
+                    <p>Aparelhos modernos e acompanhamento de professores</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="foto-aulas.jpg" alt="Sala de FitDance e Ritmos HeptaFit" onerror="this.style.display='none'">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Aulas Coletivas</span>
+                    <h3>FitDance & Ritmos</h3>
+                    <p>Energia alta em turmas noturnas</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="foto-jiujitsu.jpg" alt="Tatame Jiu-Jitsu e Funcional HeptaFit" onerror="this.style.display='none'">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Funcional & Lutas</span>
+                    <h3>Jiu-Jitsu & Funcional</h3>
+                    <p>Turmas Kids e Adulto com estrutura dedicada</p>
+                </div>
             </div>
         </div>
     </section>
@@ -1930,6 +2372,69 @@
         </div>
     </section>
 
+    <!-- Perguntas Frequentes (FAQ) -->
+    <section id="faq" class="faq-section">
+        <div class="faq-mascot-watermark" aria-hidden="true"></div>
+
+        <div class="section-header">
+            <span class="eyebrow">TIRE SUAS DÚVIDAS</span>
+            <h2>PERGUNTAS <span>FREQUENTES</span></h2>
+            <p>Informações rápidas sobre planos, convênios, aulas coletivas e funcionamento</p>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item" open>
+                <summary>
+                    <span>Quais convênios corporativos a HeptaFit aceita?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </summary>
+                <div class="faq-answer">
+                    Aceitamos <strong>Wellhub (Gympass)</strong>, <strong>TotalPass</strong> e <strong>Gurupass</strong>. Basta realizar o check-in diretamente pelo aplicativo do seu benefício na recepção da academia.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>Posso fazer minha matrícula online antes de ir até a academia?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </summary>
+                <div class="faq-answer">
+                    Sim! Você pode escolher o plano de musculação ou combo de modalidades aqui no site e concluir sua matrícula online pelo portal oficial da HeptaFit em poucos minutos.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>As aulas de FitDance, Ritmos, Funcional e Jiu-Jitsu têm turmas para iniciantes?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </summary>
+                <div class="faq-answer">
+                    Sim, todas as aulas coletivas atendem desde iniciantes até alunos mais experientes, com acompanhamento dos professores. No Jiu-Jitsu (terças e quintas), também temos horário exclusivo <strong>Kids às 19:30h</strong> e <strong>Adulto às 20:20h</strong>.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>Qual o horário de funcionamento da HeptaFit?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </summary>
+                <div class="faq-answer">
+                    Funcionamos de <strong>segunda a sexta-feira das 06h às 23h</strong> e aos <strong>sábados das 07h às 15h</strong> (domingos fechado).
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>Como funciona o Plano Família?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </summary>
+                <div class="faq-answer">
+                    O Plano Família oferece mensalidade reduzida (a partir de R$ 79,90/mês na musculação) para familiares treinarem juntos. Para validar os vínculos e condições, entre em contato pelo WhatsApp <strong>(11) 96615-5137</strong> ou na recepção.
+                </div>
+            </details>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer>
         <div class="social-links">
@@ -1945,6 +2450,116 @@
     </a>
 
     <script>
+        // Menu Hambúrguer Mobile
+        const menuToggle = document.getElementById("menuToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = mobileMenu.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        }
+
+        // Programação semanal para o indicador dinâmico "Aula Agora / Próxima Aula"
+        const weeklyClasses = [
+            // 0 = Domingo, 1 = Segunda, ..., 6 = Sábado
+            { day: 1, start: "18:30", end: "19:30", name: "FitDance (1ª Turma)", prof: "Prof° Keelzinho" },
+            { day: 1, start: "19:30", end: "20:30", name: "FitDance (2ª Turma)", prof: "Prof° Keelzinho" },
+
+            { day: 2, start: "16:30", end: "17:30", name: "Funcional (1ª Turma)", prof: "Prof° Rafa" },
+            { day: 2, start: "17:30", end: "18:30", name: "Funcional (2ª Turma)", prof: "Prof° Rafa" },
+            { day: 2, start: "18:30", end: "19:30", name: "Funcional (3ª Turma)", prof: "Prof° Rafa" },
+            { day: 2, start: "19:30", end: "20:20", name: "Jiu-Jitsu Kids", prof: "Prof° Guitão e Jéssica" },
+            { day: 2, start: "20:20", end: "21:30", name: "Jiu-Jitsu Adulto", prof: "Prof° Guitão e Jéssica" },
+
+            { day: 3, start: "18:30", end: "19:30", name: "FitDance (1ª Turma)", prof: "Prof° Keelzinho" },
+            { day: 3, start: "19:30", end: "20:30", name: "FitDance (2ª Turma)", prof: "Prof° Keelzinho" },
+
+            { day: 4, start: "16:30", end: "17:30", name: "Funcional (1ª Turma)", prof: "Prof° Rafa" },
+            { day: 4, start: "17:30", end: "18:30", name: "Funcional (2ª Turma)", prof: "Prof° Rafa" },
+            { day: 4, start: "18:30", end: "19:30", name: "Funcional (3ª Turma)", prof: "Prof° Rafa" },
+            { day: 4, start: "19:30", end: "20:20", name: "Jiu-Jitsu Kids", prof: "Prof° Guitão e Jéssica" },
+            { day: 4, start: "20:20", end: "21:30", name: "Jiu-Jitsu Adulto", prof: "Prof° Guitão e Jéssica" },
+
+            { day: 5, start: "18:30", end: "19:30", name: "FitDance", prof: "Turma Sexta" },
+            { day: 5, start: "19:30", end: "20:30", name: "Aula de Ritmos", prof: "Prof° Alisson Araújo" },
+
+            { day: 6, start: "08:00", end: "09:00", name: "Funcional (1ª Turma)", prof: "Prof° Rafa" },
+            { day: 6, start: "09:00", end: "10:00", name: "Funcional (2ª Turma)", prof: "Prof° Rafa" }
+        ];
+
+        const dayNames = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+
+        function toMinutes(hhmm) {
+            const [h, m] = hhmm.split(":").map(Number);
+            return h * 60 + m;
+        }
+
+        function updateLiveClassHud() {
+            const now = new Date();
+            const currentDay = now.getDay();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+            const badgeEl = document.getElementById("liveClassBadge");
+            const titleEl = document.getElementById("liveClassTitle");
+            const metaEl = document.getElementById("liveClassMeta");
+
+            // 1. Verifica se alguma aula está acontecendo agora
+            const happeningNow = weeklyClasses.find(c =>
+                c.day === currentDay &&
+                currentMinutes >= toMinutes(c.start) &&
+                currentMinutes < toMinutes(c.end)
+            );
+
+            if (happeningNow) {
+                badgeEl.textContent = "ACONTECENDO AGORA";
+                badgeEl.classList.add("now");
+                titleEl.textContent = happeningNow.name;
+                metaEl.textContent = `Hoje • ${happeningNow.start}h às ${happeningNow.end}h • ${happeningNow.prof}`;
+                return;
+            }
+
+            badgeEl.classList.remove("now");
+
+            // 2. Procura a próxima aula ainda hoje
+            const nextToday = weeklyClasses.find(c =>
+                c.day === currentDay &&
+                toMinutes(c.start) > currentMinutes
+            );
+
+            if (nextToday) {
+                badgeEl.textContent = "PRÓXIMA AULA HOJE";
+                titleEl.textContent = `${nextToday.name} — ${nextToday.start}h`;
+                metaEl.textContent = `${dayNames[currentDay]} • ${nextToday.prof}`;
+                return;
+            }
+
+            // 3. Procura a próxima aula nos dias seguintes
+            for (let offset = 1; offset <= 7; offset++) {
+                const checkDay = (currentDay + offset) % 7;
+                const nextDayClass = weeklyClasses.find(c => c.day === checkDay);
+                if (nextDayClass) {
+                    const labelDia = offset === 1 ? "Amanhã" : dayNames[checkDay];
+                    badgeEl.textContent = "PRÓXIMA AULA";
+                    titleEl.textContent = `${nextDayClass.name} — ${nextDayClass.start}h`;
+                    metaEl.textContent = `${labelDia} • ${nextDayClass.prof}`;
+                    return;
+                }
+            }
+        }
+
+        updateLiveClassHud();
+        setInterval(updateLiveClassHud, 60000);
+
+        // Avisos rotativos da Flâmula HUD
         const hudNotices = [
             {
                 tag: "FUNCIONAMENTO",
@@ -1990,6 +2605,7 @@
 
         setInterval(nextHudNotice, 6000);
 
+        // Filtro de Planos
         function filterPlans(category, btn) {
             document.querySelectorAll('.plan-tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -2004,6 +2620,7 @@
             });
         }
 
+        // Filtro da Grade de Aulas
         function filterSchedule(day, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
