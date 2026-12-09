@@ -12,11 +12,11 @@
     <meta property="og:site_name" content="HeptaFit Academia">
     <meta property="og:title" content="HeptaFit Academia | Força • Foco • Evolução">
     <meta property="og:description" content="Musculação, FitDance, Ritmos, Funcional e Jiu-Jitsu no Parque América, Rio Grande da Serra - SP. Aceitamos Wellhub, TotalPass e Gurupass.">
-    <meta property="og:image" content="imagem/mascote-h7.jpeg">
+    <meta property="og:image" content="img/mascote-h7.jpeg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="HeptaFit Academia | Força • Foco • Evolução">
     <meta name="twitter:description" content="Planos a partir de R$ 50,00/mês no Parque América, Rio Grande da Serra - SP.">
-    <meta name="twitter:image" content="imagem/mascote-h7.jpeg">
+    <meta name="twitter:image" content="img/mascote-h7.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -231,7 +231,7 @@
             width: 340px;
             max-width: 45vw;
             height: 82%;
-            background: url('imagem/mascote-h7.jpeg') center top / cover no-repeat;
+            background: url('img/mascote-h7.jpeg') center top / cover no-repeat;
             opacity: 0.08;
             filter: grayscale(35%) contrast(1.2);
             pointer-events: none;
@@ -452,7 +452,7 @@
             bottom: 20px;
             width: 185px;
             height: 265px;
-            background: url('imagem/mascote-h7.jpeg') center top / cover no-repeat;
+            background: url('img/mascote-h7.jpeg') center top / cover no-repeat;
             opacity: 0.24;
             filter: contrast(1.15) drop-shadow(0 0 10px rgba(57, 255, 20, 0.25));
             pointer-events: none;
@@ -476,7 +476,7 @@
             height: 52px;
             border-radius: 12px;
             border: 2px solid var(--neon-green);
-            background: #0d140d url('imagem/mascote-h7.jpeg') center 12% / cover no-repeat;
+            background: #0d140d url('img/mascote-h7.jpeg') center 12% / cover no-repeat;
             box-shadow: 0 0 14px rgba(57, 255, 20, 0.35);
             flex-shrink: 0;
             position: relative;
@@ -1247,7 +1247,7 @@
             bottom: -30px;
             width: 240px;
             height: 320px;
-            background: url('imagem/mascote-h7.jpeg') center top / cover no-repeat;
+            background: url('img/mascote-h7.jpeg') center top / cover no-repeat;
             opacity: 0.08;
             pointer-events: none;
             mask-image: linear-gradient(to top, transparent 0%, black 30%, black 85%, transparent 100%);
@@ -1513,7 +1513,7 @@
             bottom: -25px;
             width: 220px;
             height: 300px;
-            background: url('imagem/mascote-h7.jpeg') center top / cover no-repeat;
+            background: url('img/mascote-h7.jpeg') center top / cover no-repeat;
             opacity: 0.07;
             pointer-events: none;
             mask-image: linear-gradient(to top, transparent 0%, black 28%, black 85%, transparent 100%);
@@ -1798,7 +1798,7 @@
                         </div>
                     </div>
 
-                    <!-- Módulo Dinâmico: Aula Acontecendo Agora / Próxima Aula -->
+                    <!-- Módulo Dinâmico: Aula Agora / Próxima Aula -->
                     <div class="hud-live-class" id="hudLiveClassBox">
                         <div class="live-class-top">
                             <span class="live-badge" id="liveClassBadge">PRÓXIMA AULA</span>
@@ -1877,7 +1877,7 @@
 
         <div class="grid-gallery">
             <div class="gallery-card">
-                <img src="foto-fachada.jpg" alt="Fachada HeptaFit Academia" onerror="this.style.display='none'">
+                <img src="imagem/foto-fachada.jpg" alt="Fachada HeptaFit Academia" onerror="this.style.display='none'">
                 <div class="gallery-overlay">
                     <span class="gallery-tag">Unidade Parque América</span>
                     <h3>Fachada H7</h3>
@@ -1886,7 +1886,7 @@
             </div>
 
             <div class="gallery-card">
-                <img src="foto-musculacao.jpg" alt="Área de Musculação HeptaFit" onerror="this.style.display='none'">
+                <img src="imagem/foto-musculacao.jpg" alt="Área de Musculação HeptaFit" onerror="this.style.display='none'">
                 <div class="gallery-overlay">
                     <span class="gallery-tag">Salão Principal</span>
                     <h3>Musculação Completa</h3>
@@ -1895,7 +1895,7 @@
             </div>
 
             <div class="gallery-card">
-                <img src="foto-aulas.jpg" alt="Sala de FitDance e Ritmos HeptaFit" onerror="this.style.display='none'">
+                <img src="imagem/foto-aulas.jpg" alt="Sala de FitDance e Ritmos HeptaFit" onerror="this.style.display='none'">
                 <div class="gallery-overlay">
                     <span class="gallery-tag">Aulas Coletivas</span>
                     <h3>FitDance & Ritmos</h3>
@@ -1904,7 +1904,7 @@
             </div>
 
             <div class="gallery-card">
-                <img src="foto-jiujitsu.jpg" alt="Tatame Jiu-Jitsu e Funcional HeptaFit" onerror="this.style.display='none'">
+                <img src="imagem/foto-jiujitsu.jpg" alt="Tatame Jiu-Jitsu e Funcional HeptaFit" onerror="this.style.display='none'">
                 <div class="gallery-overlay">
                     <span class="gallery-tag">Funcional & Lutas</span>
                     <h3>Jiu-Jitsu & Funcional</h3>
@@ -2512,7 +2512,6 @@
             const titleEl = document.getElementById("liveClassTitle");
             const metaEl = document.getElementById("liveClassMeta");
 
-            // 1. Verifica se alguma aula está acontecendo agora
             const happeningNow = weeklyClasses.find(c =>
                 c.day === currentDay &&
                 currentMinutes >= toMinutes(c.start) &&
@@ -2529,7 +2528,6 @@
 
             badgeEl.classList.remove("now");
 
-            // 2. Procura a próxima aula ainda hoje
             const nextToday = weeklyClasses.find(c =>
                 c.day === currentDay &&
                 toMinutes(c.start) > currentMinutes
@@ -2542,7 +2540,6 @@
                 return;
             }
 
-            // 3. Procura a próxima aula nos dias seguintes
             for (let offset = 1; offset <= 7; offset++) {
                 const checkDay = (currentDay + offset) % 7;
                 const nextDayClass = weeklyClasses.find(c => c.day === checkDay);
