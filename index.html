@@ -17,6 +17,7 @@
             --neon-green-dim: #28b80e;
             --text-light: #f4f6f4;
             --text-muted: #a3b0a3;
+            --border-subtle: #222b22;
         }
 
         * {
@@ -90,13 +91,13 @@
         nav ul {
             display: flex;
             list-style: none;
-            gap: 22px;
+            gap: 20px;
         }
 
         nav a {
             color: var(--text-light);
             text-decoration: none;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
             transition: color 0.3s;
         }
@@ -126,13 +127,40 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            padding: 120px 5% 60px;
-            background: radial-gradient(circle at 80% 30%, rgba(57, 255, 20, 0.14) 0%, rgba(10, 12, 10, 1) 60%);
+            padding: 120px 5% 65px;
+            background: radial-gradient(circle at 78% 35%, rgba(57, 255, 20, 0.14) 0%, rgba(10, 12, 10, 1) 62%);
             position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-mascot {
+            position: absolute;
+            right: 22%;
+            bottom: -40px;
+            width: 340px;
+            max-width: 45vw;
+            height: 82%;
+            background: url('mascote-h7.png') center top / cover no-repeat;
+            opacity: 0.08;
+            filter: grayscale(35%) contrast(1.2);
+            pointer-events: none;
+            z-index: 0;
+            mask-image: linear-gradient(to top, transparent 0%, black 22%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, transparent 0%, black 22%, black 85%, transparent 100%);
+        }
+
+        .hero-layout {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.75fr);
+            gap: 40px;
+            align-items: center;
         }
 
         .hero-content {
-            max-width: 780px;
+            max-width: 760px;
         }
 
         .tag-location {
@@ -148,7 +176,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(2.3rem, 5vw, 4rem);
+            font-size: clamp(2.2rem, 4.6vw, 3.8rem);
             font-weight: 900;
             line-height: 1.1;
             text-transform: uppercase;
@@ -162,8 +190,8 @@
 
         .hero p {
             color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 35px;
+            font-size: 1.08rem;
+            margin-bottom: 32px;
             max-width: 620px;
         }
 
@@ -171,18 +199,18 @@
             display: flex;
             flex-wrap: wrap;
             gap: 15px;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
         }
 
         .btn-primary {
             background-color: var(--neon-green);
             color: #000;
-            padding: 16px 32px;
+            padding: 16px 30px;
             border-radius: 8px;
             font-weight: 800;
             text-decoration: none;
             text-transform: uppercase;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -198,12 +226,12 @@
             background-color: transparent;
             color: var(--text-light);
             border: 2px solid #2d382d;
-            padding: 14px 28px;
+            padding: 14px 26px;
             border-radius: 8px;
             font-weight: 700;
             text-decoration: none;
             text-transform: uppercase;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -215,29 +243,264 @@
             color: var(--neon-green);
         }
 
+        /* Convênios com Marca d'Água */
         .convenios-bar {
             border-top: 1px solid #1f261f;
             padding-top: 20px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
         }
 
-        .convenios-bar span {
+        .convenios-bar > span {
             font-size: 0.85rem;
             color: var(--text-muted);
             font-weight: 600;
         }
 
         .badge-convenio {
-            background: var(--bg-card);
+            position: relative;
+            overflow: hidden;
+            background: rgba(19, 23, 19, 0.92);
             border: 1px solid #283328;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.84rem;
             font-weight: 800;
             color: var(--text-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .badge-convenio:hover {
+            border-color: rgba(57, 255, 20, 0.45);
+        }
+
+        .badge-convenio .wm-logo {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.35;
+            filter: grayscale(100%);
+            transition: opacity 0.3s, filter 0.3s;
+        }
+
+        .badge-convenio:hover .wm-logo {
+            opacity: 0.72;
+            filter: grayscale(20%);
+        }
+
+        .badge-convenio .wm-bg {
+            position: absolute;
+            right: -6px;
+            bottom: -8px;
+            font-size: 2.2rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--neon-green);
+            opacity: 0.06;
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+        }
+
+        /* Flâmula / Tela HUD Cyborg de Avisos */
+        .cyborg-banner-wrap {
+            display: flex;
+            justify-content: flex-end;
+            align-self: stretch;
+        }
+
+        .cyborg-flamula {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            min-height: 455px;
+            background:
+                linear-gradient(180deg, rgba(16, 22, 16, 0.95) 0%, rgba(10, 14, 10, 0.98) 100%);
+            border: 1px solid rgba(57, 255, 20, 0.45);
+            border-top: 3px solid var(--neon-green);
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                100% calc(100% - 42px),
+                50% 100%,
+                0 calc(100% - 42px)
+            );
+            padding: 24px 22px 66px;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.12), inset 0 0 24px rgba(57, 255, 20, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cyborg-flamula::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(57, 255, 20, 0.03) 0px,
+                rgba(57, 255, 20, 0.03) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .cyborg-mascot-watermark {
+            position: absolute;
+            right: -18px;
+            bottom: 24px;
+            width: 175px;
+            height: 250px;
+            background: url('mascote-h7.png') center top / cover no-repeat;
+            opacity: 0.22;
+            filter: contrast(1.15) drop-shadow(0 0 10px rgba(57, 255, 20, 0.25));
+            pointer-events: none;
+            z-index: 0;
+            mask-image: linear-gradient(to top, transparent 0%, black 25%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, transparent 0%, black 25%, black 85%, transparent 100%);
+        }
+
+        .hud-top {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.22);
+            margin-bottom: 18px;
+        }
+
+        .hud-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--neon-green);
+        }
+
+        .hud-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .hud-code {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .hud-screen {
+            position: relative;
+            z-index: 3;
+            background: rgba(8, 11, 8, 0.78);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            border-radius: 10px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+
+        .hud-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #000;
+            background: var(--neon-green);
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .hud-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--text-light);
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .hud-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .hud-controls {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .hud-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .hud-step-btn {
+            width: 24px;
+            height: 6px;
+            border: none;
+            border-radius: 99px;
+            background: rgba(57, 255, 20, 0.22);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .hud-step-btn.active {
+            width: 34px;
+            background: var(--neon-green);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+
+        .hud-next-btn {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid rgba(57, 255, 20, 0.4);
+            color: var(--neon-green);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 6px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.25s;
+        }
+
+        .hud-next-btn:hover {
+            background: var(--neon-green);
+            color: #000;
         }
 
         /* Sections General */
@@ -250,10 +513,21 @@
             margin-bottom: 50px;
         }
 
+        .eyebrow {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--neon-green);
+            margin-bottom: 8px;
+        }
+
         .section-header h2 {
-            font-size: 2.2rem;
+            font-size: clamp(1.9rem, 3.5vw, 2.4rem);
             font-weight: 900;
             text-transform: uppercase;
+            letter-spacing: -0.5px;
         }
 
         .section-header h2 span {
@@ -263,6 +537,9 @@
         .section-header p {
             color: var(--text-muted);
             margin-top: 10px;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         /* Modalidades */
@@ -274,7 +551,7 @@
 
         .card-mod {
             background: var(--bg-card);
-            border: 1px solid #222b22;
+            border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 35px 25px;
             transition: all 0.3s;
@@ -349,7 +626,7 @@
 
         .plan-card {
             background: var(--bg-card);
-            border: 1px solid #222b22;
+            border: 1px solid var(--border-subtle);
             border-radius: 16px;
             padding: 32px 24px;
             display: flex;
@@ -400,7 +677,7 @@
         .plan-price-box {
             margin-bottom: 22px;
             padding-bottom: 18px;
-            border-bottom: 1px solid #222b22;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .plan-from {
@@ -562,7 +839,7 @@
             color: var(--text-light);
             margin-bottom: 18px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #222b22;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .class-block {
@@ -638,7 +915,7 @@
 
         .box-dark {
             background: var(--bg-card);
-            border: 1px solid #222b22;
+            border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 35px;
         }
@@ -657,7 +934,7 @@
             display: flex;
             justify-content: space-between;
             padding: 14px 0;
-            border-bottom: 1px solid #222b22;
+            border-bottom: 1px solid var(--border-subtle);
             font-weight: 600;
         }
 
@@ -689,39 +966,271 @@
             color: var(--neon-green);
         }
 
-        /* Localização e Contato */
-        .location-card {
-            background: linear-gradient(145deg, #131713, #0e120e);
-            border: 1px solid rgba(57, 255, 20, 0.3);
-            border-radius: 16px;
-            padding: 40px;
-            text-align: center;
-            max-width: 850px;
-            margin: 0 auto;
+        /* Avaliações / Depoimentos (Estilo Referência 1) */
+        .reviews-section {
+            position: relative;
+            background: #0b0e0b;
+            border-top: 1px solid #192119;
+            border-bottom: 1px solid #192119;
+            overflow: hidden;
         }
 
-        .location-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 15px;
+        .reviews-mascot-watermark {
+            position: absolute;
+            right: -25px;
+            bottom: -30px;
+            width: 240px;
+            height: 320px;
+            background: url('mascote-h7.png') center top / cover no-repeat;
+            opacity: 0.07;
+            pointer-events: none;
+            mask-image: linear-gradient(to top, transparent 0%, black 30%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, transparent 0%, black 30%, black 85%, transparent 100%);
         }
 
-        .address-text {
-            font-size: 1.1rem;
+        .reviews-header {
+            text-align: left;
+            margin-bottom: 36px;
+        }
+
+        .reviews-header p {
+            margin-left: 0;
+        }
+
+        .grid-reviews {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .review-card:hover {
+            border-color: rgba(57, 255, 20, 0.45);
+            transform: translateY(-3px);
+        }
+
+        .review-stars {
+            color: var(--neon-green);
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .review-quote {
+            font-style: italic;
+            color: #dce5dc;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 22px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            color: #000;
+            font-weight: 900;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .author-avatar.alt {
+            background: #28b80e;
+            color: #070907;
+        }
+
+        .author-name {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.25;
+        }
+
+        .author-meta {
+            font-size: 0.78rem;
             color: var(--text-muted);
-            margin-bottom: 25px;
+            font-weight: 600;
         }
 
-        .rating-badge {
+        /* Localização e Contato em 2 Colunas (Estilo Referência 2) */
+        .location-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        .location-info-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .location-intro {
+            margin-bottom: 24px;
+        }
+
+        .location-intro h2 {
+            font-size: clamp(2rem, 3.6vw, 2.5rem);
+            font-weight: 900;
+            line-height: 1.08;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .location-intro h2 span {
+            color: var(--neon-green);
+        }
+
+        .location-intro p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        .info-cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .info-contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .info-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(57, 255, 20, 0.12);
+            border: 1px solid rgba(57, 255, 20, 0.35);
+            color: var(--neon-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .info-contact-card h4 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .info-contact-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .map-direct-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(255, 193, 7, 0.12);
-            color: #ffc107;
-            padding: 8px 16px;
-            border-radius: 50px;
+            gap: 6px;
+            margin-top: 8px;
+            color: var(--neon-green);
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .map-direct-link:hover {
+            text-decoration: underline;
+        }
+
+        .location-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .btn-wa-solid {
+            background: #22c55e;
+            color: #051108;
+            padding: 14px 18px;
+            border-radius: 10px;
             font-weight: 800;
-            font-size: 0.9rem;
-            margin-bottom: 25px;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-wa-solid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+        }
+
+        .btn-ig-outline {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid #2b362b;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-ig-outline:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .map-frame-box {
+            min-height: 410px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map-frame-box iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 410px;
+            border: 0;
+            filter: invert(92%) hue-rotate(85deg) saturate(1.1) contrast(0.95);
         }
 
         /* Floating WhatsApp */
@@ -775,11 +1284,40 @@
             color: var(--neon-green);
         }
 
+        @media (max-width: 960px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cyborg-banner-wrap {
+                justify-content: center;
+            }
+
+            .cyborg-flamula {
+                max-width: 100%;
+                min-height: 290px;
+                padding: 20px 20px 56px;
+            }
+
+            .hero-bg-mascot {
+                display: none;
+            }
+
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             nav {
                 display: none;
             }
+
             .estrutura-list {
+                grid-template-columns: 1fr;
+            }
+
+            .location-actions {
                 grid-template-columns: 1fr;
             }
         }
@@ -802,7 +1340,7 @@
                 <li><a href="#modalidades">Modalidades</a></li>
                 <li><a href="#planos">Planos</a></li>
                 <li><a href="#aulas-coletivas">Aulas Coletivas</a></li>
-                <li><a href="#horarios">Horários</a></li>
+                <li><a href="#avaliacoes">Avaliações</a></li>
                 <li><a href="#localizacao">Localização</a></li>
             </ul>
         </nav>
@@ -811,34 +1349,98 @@
 
     <!-- Hero -->
     <section id="inicio" class="hero">
-        <div class="hero-content">
-            <div class="tag-location">
-                <i class="fa-solid fa-location-dot"></i> Parque América • Rio Grande da Serra - SP
-            </div>
-            <h1>NÃO É APENAS UMA ACADEMIA.<br><span>É UMA REVOLUÇÃO!</span></h1>
-            <p>Movimento, energia e foco! A HeptaFit chegou para mostrar que treinar vai muito além de levantar pesos. Planos a partir de R$ 50,00/mês e estrutura completa para a sua evolução.</p>
-            
-            <div class="hero-buttons">
-                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-primary">
-                    <i class="fa-solid fa-id-card"></i> Ver Planos e Matricular
-                </a>
-                <a href="https://wa.me/5511966155137?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos%20da%20HeptaFit." target="_blank" class="btn-secondary">
-                    <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
-                </a>
+        <div class="hero-bg-mascot" aria-hidden="true"></div>
+
+        <div class="hero-layout">
+            <div class="hero-content">
+                <div class="tag-location">
+                    <i class="fa-solid fa-location-dot"></i> Parque América • Rio Grande da Serra - SP
+                </div>
+                <h1>NÃO É APENAS UMA ACADEMIA.<br><span>É UMA REVOLUÇÃO!</span></h1>
+                <p>Movimento, energia e foco! A HeptaFit chegou para mostrar que treinar vai muito além de levantar pesos. Planos a partir de R$ 50,00/mês e estrutura completa para a sua evolução.</p>
+
+                <div class="hero-buttons">
+                    <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-primary">
+                        <i class="fa-solid fa-id-card"></i> Ver Planos e Matricular
+                    </a>
+                    <a href="https://wa.me/5511966155137?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos%20da%20HeptaFit." target="_blank" class="btn-secondary">
+                        <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+                    </a>
+                </div>
+
+                <div class="convenios-bar">
+                    <span>Aceitamos convênios:</span>
+
+                    <div class="badge-convenio">
+                        <span class="wm-bg" aria-hidden="true">W</span>
+                        <span class="wm-logo" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <rect x="2" y="2" width="20" height="20" rx="5" fill="#FF5A5F"/>
+                                <path d="M6.5 8.5L9 15.5L12 10L15 15.5L17.5 8.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>Wellhub (Gympass)</span>
+                    </div>
+
+                    <div class="badge-convenio">
+                        <span class="wm-bg" aria-hidden="true">TP</span>
+                        <span class="wm-logo" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <rect x="2" y="2" width="20" height="20" rx="5" fill="#00C853"/>
+                                <path d="M6.5 8H17.5M12 8V16.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span>TotalPass</span>
+                    </div>
+
+                    <div class="badge-convenio">
+                        <span class="wm-bg" aria-hidden="true">GP</span>
+                        <span class="wm-logo" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <rect x="2" y="2" width="20" height="20" rx="5" fill="#39FF14"/>
+                                <circle cx="12" cy="12" r="5" stroke="#000" stroke-width="2.3"/>
+                            </svg>
+                        </span>
+                        <span>Gurupass</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="convenios-bar">
-                <span>Aceitamos convênios:</span>
-                <div class="badge-convenio">Wellhub (Gympass)</div>
-                <div class="badge-convenio">TotalPass</div>
-                <div class="badge-convenio">Gurupass</div>
-            </div>
+            <!-- Flâmula / Tela HUD Cyborg de Avisos -->
+            <aside class="cyborg-banner-wrap" aria-label="Avisos importantes HeptaFit">
+                <div class="cyborg-flamula">
+                    <div class="cyborg-mascot-watermark" aria-hidden="true"></div>
+
+                    <div class="hud-top">
+                        <span class="hud-status"><span class="hud-dot"></span> H7-HUD // AVISOS</span>
+                        <span class="hud-code" id="hudCounter">01 / 03</span>
+                    </div>
+
+                    <div class="hud-screen">
+                        <span class="hud-tag" id="hudTag">FUNCIONAMENTO</span>
+                        <div class="hud-title" id="hudTitle">SEG A SEX DAS 06H ÀS 23H</div>
+                        <p class="hud-text" id="hudText">Treine cedo ou à noite no Parque América, com aulas aos sábados das 07h às 15h e check-in liberado via Wellhub, TotalPass e Gurupass.</p>
+                    </div>
+
+                    <div class="hud-controls">
+                        <div class="hud-dots" role="tablist" aria-label="Selecionar aviso">
+                            <button type="button" class="hud-step-btn active" onclick="setHudNotice(0)" aria-label="Aviso 1"></button>
+                            <button type="button" class="hud-step-btn" onclick="setHudNotice(1)" aria-label="Aviso 2"></button>
+                            <button type="button" class="hud-step-btn" onclick="setHudNotice(2)" aria-label="Aviso 3"></button>
+                        </div>
+                        <button type="button" class="hud-next-btn" onclick="nextHudNotice()">
+                            Próximo <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </aside>
         </div>
     </section>
 
     <!-- Modalidades -->
     <section id="modalidades">
         <div class="section-header">
+            <span class="eyebrow">TREINAMENTO COMPLETO</span>
             <h2>NOSSAS <span>MODALIDADES</span></h2>
             <p>Treinos dinâmicos e completos para todos os objetivos e níveis</p>
         </div>
@@ -873,6 +1475,7 @@
     <!-- Planos e Valores -->
     <section id="planos">
         <div class="section-header">
+            <span class="eyebrow">MATRÍCULA ONLINE</span>
             <h2>PLANOS & <span>VALORES</span></h2>
             <p>Escolha o plano ideal para o seu objetivo e faça sua matrícula online</p>
         </div>
@@ -1065,6 +1668,7 @@
     <!-- Grade de Aulas Coletivas -->
     <section id="aulas-coletivas" class="schedule-section">
         <div class="section-header">
+            <span class="eyebrow">PROGRAMAÇÃO SEMANAL</span>
             <h2>GRADE DE <span>AULAS COLETIVAS</span></h2>
             <p>Confira a programação semanal e escolha o seu melhor horário</p>
         </div>
@@ -1169,9 +1773,67 @@
         </div>
     </section>
 
+    <!-- Avaliações / Depoimentos -->
+    <section id="avaliacoes" class="reviews-section">
+        <div class="reviews-mascot-watermark" aria-hidden="true"></div>
+
+        <div class="section-header reviews-header">
+            <span class="eyebrow">AVALIAÇÃO 5.0 ESTRELAS</span>
+            <h2>O QUE DIZEM NOSSOS <span>ALUNOS</span></h2>
+            <p>Quem treina na HeptaFit recomenda a estrutura, as aulas e o atendimento da equipe.</p>
+        </div>
+
+        <div class="grid-reviews">
+            <article class="review-card">
+                <div>
+                    <div class="review-stars" aria-label="5 estrelas">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-quote">
+                        "Ambiente super animado e professores muito atenciosos no salão. Consigo conciliar musculação à noite com as aulas de funcional e o horário até às 23h facilita demais a rotina."
+                    </p>
+                </div>
+                <div class="review-author">
+                    <div class="author-avatar">RM</div>
+                    <div>
+                        <div class="author-name">Rafael Mendes</div>
+                        <div class="author-meta">Aluno • Avaliação Google 5.0</div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="review-card">
+                <div>
+                    <div class="review-stars" aria-label="5 estrelas">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-quote">
+                        "As aulas de FitDance e Ritmos são contagiantes e fazem o tempo passar voando. Além disso, o combo com várias modalidades e a aceitação de convênios deixam tudo muito prático."
+                    </p>
+                </div>
+                <div class="review-author">
+                    <div class="author-avatar alt">CS</div>
+                    <div>
+                        <div class="author-name">Camila Souza</div>
+                        <div class="author-meta">Aluna • Avaliação Google 5.0</div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <!-- Horários e Estrutura -->
     <section id="horarios">
         <div class="section-header">
+            <span class="eyebrow">ROTINA & ESTRUTURA</span>
             <h2>HORÁRIOS & <span>ESTRUTURA</span></h2>
             <p>Flexibilidade para você encaixar o treino na sua rotina</p>
         </div>
@@ -1207,24 +1869,63 @@
         </div>
     </section>
 
-    <!-- Localização -->
+    <!-- Localização e Contato em 2 Colunas -->
     <section id="localizacao">
-        <div class="location-card">
-            <div class="rating-badge">
-                <i class="fa-solid fa-star"></i> 5,0 no Google Avaliações
+        <div class="location-grid">
+            <div class="location-info-col">
+                <div>
+                    <div class="location-intro">
+                        <span class="eyebrow">ONDE ESTAMOS</span>
+                        <h2>VENHA TREINAR <span>CONOSCO</span></h2>
+                        <p>Fácil acesso no Parque América / Parque Rio Grande em Rio Grande da Serra. Fale pelo WhatsApp ou acompanhe nossa rotina no Instagram.</p>
+                    </div>
+
+                    <div class="info-cards-stack">
+                        <div class="info-contact-card">
+                            <div class="info-icon-box">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4>Endereço</h4>
+                                <p>
+                                    R. Pacaembu, 990 - Parque América / Parque Rio Grande<br>
+                                    Rio Grande da Serra - SP, CEP 09450-000
+                                </p>
+                                <a href="https://www.google.com/maps/search/?api=1&query=R.+Pacaembu,+990+-+Parque+Rio+Grande,+Rio+Grande+da+Serra+-+SP,+09450-000" target="_blank" class="map-direct-link">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Como Chegar (Abrir no Google Maps)
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="info-contact-card">
+                            <div class="info-icon-box">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Telefone / WhatsApp</h4>
+                                <p>(11) 96615-5137</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-actions">
+                    <a href="https://wa.me/5511966155137?text=Ol%C3%A1!%20Gostaria%20de%20informações%20sobre%20a%20HeptaFit%20Academia." target="_blank" class="btn-wa-solid">
+                        <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
+                    </a>
+                    <a href="https://www.instagram.com/heptafitacademia/" target="_blank" class="btn-ig-outline">
+                        <i class="fa-brands fa-instagram"></i> @heptafitacademia
+                    </a>
+                </div>
             </div>
-            <h3>VENHA FAZER UM TREINO EXPERIMENTAL!</h3>
-            <p class="address-text">
-                <i class="fa-solid fa-map-pin" style="color: var(--neon-green);"></i> 
-                Rua Pacaembu, 990 - Parque América / Parque Rio Grande, Rio Grande da Serra - SP, 09450-000
-            </p>
-            <div class="hero-buttons" style="justify-content: center; margin-bottom: 0;">
-                <a href="https://www.google.com/maps/search/?api=1&query=R.+Pacaembu,+990+-+Parque+Rio+Grande,+Rio+Grande+da+Serra+-+SP" target="_blank" class="btn-secondary">
-                    <i class="fa-solid fa-route"></i> Ver Rota no Google Maps
-                </a>
-                <a href="https://wa.me/5511966155137" target="_blank" class="btn-primary">
-                    <i class="fa-brands fa-whatsapp"></i> (11) 96615-5137
-                </a>
+
+            <div class="map-frame-box">
+                <iframe
+                    title="Mapa da HeptaFit Academia em Rio Grande da Serra"
+                    src="https://www.google.com/maps?q=R.+Pacaembu,+990+-+Parque+Rio+Grande,+Rio+Grande+da+Serra+-+SP,+09450-000&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
             </div>
         </div>
     </section>
@@ -1244,6 +1945,51 @@
     </a>
 
     <script>
+        const hudNotices = [
+            {
+                tag: "FUNCIONAMENTO",
+                title: "SEG A SEX DAS 06H ÀS 23H",
+                text: "Treine cedo ou à noite no Parque América, com aulas aos sábados das 07h às 15h e check-in liberado via Wellhub, TotalPass e Gurupass."
+            },
+            {
+                tag: "AULAS COLETIVAS",
+                title: "FITDANCE, RITMOS, FUNCIONAL E JIU-JITSU",
+                text: "Turmas semanais com professores especializados, incluindo Jiu-Jitsu Kids e Adulto e Funcional nas manhãs de sábado."
+            },
+            {
+                tag: "MATRÍCULA FÁCIL",
+                title: "PLANOS A PARTIR DE R$ 50,00/MÊS",
+                text: "Opções mensais, plano família, trimestral, semestral, anual e combos com várias modalidades direto na matrícula online."
+            }
+        ];
+
+        let currentHudIndex = 0;
+
+        function renderHudNotice() {
+            const item = hudNotices[currentHudIndex];
+            document.getElementById("hudCounter").textContent =
+                String(currentHudIndex + 1).padStart(2, "0") + " / " + String(hudNotices.length).padStart(2, "0");
+            document.getElementById("hudTag").textContent = item.tag;
+            document.getElementById("hudTitle").textContent = item.title;
+            document.getElementById("hudText").textContent = item.text;
+
+            document.querySelectorAll(".hud-step-btn").forEach((btn, idx) => {
+                btn.classList.toggle("active", idx === currentHudIndex);
+            });
+        }
+
+        function setHudNotice(index) {
+            currentHudIndex = index;
+            renderHudNotice();
+        }
+
+        function nextHudNotice() {
+            currentHudIndex = (currentHudIndex + 1) % hudNotices.length;
+            renderHudNotice();
+        }
+
+        setInterval(nextHudNotice, 6000);
+
         function filterPlans(category, btn) {
             document.querySelectorAll('.plan-tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
