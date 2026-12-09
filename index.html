@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeptaFit Academia | Força • Foco • Evolução</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0c0a;
+            --bg-card: #131713;
+            --bg-card-hover: #1a211a;
+            --neon-green: #39ff14;
+            --neon-green-dim: #28b80e;
+            --text-light: #f4f6f4;
+            --text-muted: #a3b0a3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 12, 10, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(57, 255, 20, 0.15);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-green-dim));
+            color: #000;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 1.4rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: -1px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text span:first-child {
+            color: var(--text-light);
+            font-weight: 900;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .logo-text span:last-child {
+            color: var(--neon-green);
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--neon-green);
+        }
+
+        .btn-nav {
+            background-color: var(--neon-green);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 60px;
+            background: radial-gradient(circle at 80% 30%, rgba(57, 255, 20, 0.14) 0%, rgba(10, 12, 10, 1) 60%);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 780px;
+        }
+
+        .tag-location {
+            display: inline-block;
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--neon-green);
+            text-shadow: 0 0 25px rgba(57, 255, 20, 0.35);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            max-width: 620px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background-color: var(--neon-green);
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid #2d382d;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .convenios-bar {
+            border-top: 1px solid #1f261f;
+            padding-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .convenios-bar span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .badge-convenio {
+            background: var(--bg-card);
+            border: 1px solid #283328;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 span {
+            color: var(--neon-green);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        /* Modalidades */
+        .grid-modalidades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card-mod {
+            background: var(--bg-card);
+            border: 1px solid #222b22;
+            border-radius: 14px;
+            padding: 35px 25px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-mod:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--neon-green);
+            transform: translateY(-5px);
+        }
+
+        .card-mod i {
+            font-size: 2.2rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+        }
+
+        .card-mod h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .card-mod p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Planos e Valores */
+        .plans-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .plan-tab-btn {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid #253025;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plan-tab-btn:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .plan-tab-btn.active {
+            background: var(--neon-green);
+            color: #000;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 18px rgba(57, 255, 20, 0.35);
+        }
+
+        .grid-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border: 1px solid #222b22;
+            border-radius: 16px;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .plan-card:hover {
+            border-color: var(--neon-green);
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+        }
+
+        .plan-card.featured {
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.12);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--neon-green);
+            color: #000;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .plan-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .plan-price-box {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #222b22;
+        }
+
+        .plan-from {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            display: block;
+        }
+
+        .plan-price {
+            font-size: 2.1rem;
+            font-weight: 900;
+            color: var(--neon-green);
+            line-height: 1.2;
+        }
+
+        .plan-price small {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .plan-equiv {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px dashed #1f281f;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li span:first-child {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-features i {
+            color: var(--neon-green);
+        }
+
+        .freq-tag {
+            background: rgba(57, 255, 20, 0.12);
+            color: var(--neon-green);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .btn-plan {
+            width: 100%;
+            text-align: center;
+            background: transparent;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .btn-plan:hover, .plan-card.featured .btn-plan {
+            background: var(--neon-green);
+            color: #000;
+        }
+
+        .plan-card.featured .btn-plan:hover {
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+        }
+
+        /* Grade de Aulas Coletivas */
+        .schedule-section {
+            background: #0d100d;
+            border-top: 1px solid #1a221a;
+            border-bottom: 1px solid #1a221a;
+        }
+
+        .day-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid #253025;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .tab-btn.active {
+            background: var(--neon-green);
+            color: #000;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.35);
+        }
+
+        .grid-grade {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .day-card {
+            background: var(--bg-card);
+            border: 2px solid rgba(57, 255, 20, 0.35);
+            border-radius: 14px;
+            padding: 25px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .day-card:hover {
+            border-color: var(--neon-green);
+            transform: translateY(-3px);
+        }
+
+        .day-title {
+            text-align: center;
+            font-size: 1.35rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #222b22;
+        }
+
+        .class-block {
+            background: #0d110d;
+            border: 1px solid #1f291f;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .class-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .class-name {
+            color: var(--neon-green);
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .class-time {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .class-time i {
+            color: var(--neon-green);
+            font-size: 0.85rem;
+        }
+
+        .class-prof {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #253025;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .class-prof span {
+            color: var(--text-light);
+        }
+
+        .motto-banner {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .motto-banner span {
+            color: var(--neon-green);
+        }
+
+        /* Estrutura & Horários */
+        .info-split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .box-dark {
+            background: var(--bg-card);
+            border: 1px solid #222b22;
+            border-radius: 14px;
+            padding: 35px;
+        }
+
+        .box-dark h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .horario-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #222b22;
+            font-weight: 600;
+        }
+
+        .horario-item:last-child {
+            border-bottom: none;
+        }
+
+        .horario-item span:last-child {
+            color: var(--neon-green);
+            font-weight: 800;
+        }
+
+        .estrutura-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .estrutura-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .estrutura-list i {
+            color: var(--neon-green);
+        }
+
+        /* Localização e Contato */
+        .location-card {
+            background: linear-gradient(145deg, #131713, #0e120e);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .location-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .address-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 193, 7, 0.12);
+            color: #ffc107;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #060806;
+            border-top: 1px solid #1a211a;
+            padding: 40px 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.4rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--neon-green);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            .estrutura-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <a href="#inicio" class="logo">
+            <div class="logo-badge">H7</div>
+            <div class="logo-text">
+                <span>HEPTAFIT</span>
+                <span>FORÇA • FOCO • EVOLUÇÃO</span>
+            </div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#modalidades">Modalidades</a></li>
+                <li><a href="#planos">Planos</a></li>
+                <li><a href="#aulas-coletivas">Aulas Coletivas</a></li>
+                <li><a href="#horarios">Horários</a></li>
+                <li><a href="#localizacao">Localização</a></li>
+            </ul>
+        </nav>
+        <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-nav">MATRICULE-SE</a>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="tag-location">
+                <i class="fa-solid fa-location-dot"></i> Parque América • Rio Grande da Serra - SP
+            </div>
+            <h1>NÃO É APENAS UMA ACADEMIA.<br><span>É UMA REVOLUÇÃO!</span></h1>
+            <p>Movimento, energia e foco! A HeptaFit chegou para mostrar que treinar vai muito além de levantar pesos. Planos a partir de R$ 50,00/mês e estrutura completa para a sua evolução.</p>
+            
+            <div class="hero-buttons">
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-primary">
+                    <i class="fa-solid fa-id-card"></i> Ver Planos e Matricular
+                </a>
+                <a href="https://wa.me/5511966155137?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos%20da%20HeptaFit." target="_blank" class="btn-secondary">
+                    <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+                </a>
+            </div>
+
+            <div class="convenios-bar">
+                <span>Aceitamos convênios:</span>
+                <div class="badge-convenio">Wellhub (Gympass)</div>
+                <div class="badge-convenio">TotalPass</div>
+                <div class="badge-convenio">Gurupass</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modalidades -->
+    <section id="modalidades">
+        <div class="section-header">
+            <h2>NOSSAS <span>MODALIDADES</span></h2>
+            <p>Treinos dinâmicos e completos para todos os objetivos e níveis</p>
+        </div>
+
+        <div class="grid-modalidades">
+            <div class="card-mod">
+                <i class="fa-solid fa-dumbbell"></i>
+                <h3>Musculação</h3>
+                <p>Equipamentos modernos e acompanhamento técnico para hipertrofia, emagrecimento, força e condicionamento físico.</p>
+            </div>
+
+            <div class="card-mod">
+                <i class="fa-solid fa-music"></i>
+                <h3>FitDance & Ritmos</h3>
+                <p>Coreografias vibrantes e aulas cheias de energia para queimar calorias, aliviar o estresse e se divertir dançando.</p>
+            </div>
+
+            <div class="card-mod">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Funcional</h3>
+                <p>Treinamento dinâmico focado em agilidade, resistência cardiovascular, equilíbrio e força para o dia a dia.</p>
+            </div>
+
+            <div class="card-mod">
+                <i class="fa-solid fa-hand-fist"></i>
+                <h3>Jiu-Jitsu (Kids e Adulto)</h3>
+                <p>Disciplina, defesa pessoal, autocontrole e condicionamento físico intenso com turmas para crianças e adultos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos e Valores -->
+    <section id="planos">
+        <div class="section-header">
+            <h2>PLANOS & <span>VALORES</span></h2>
+            <p>Escolha o plano ideal para o seu objetivo e faça sua matrícula online</p>
+        </div>
+
+        <div class="plans-tabs">
+            <button class="plan-tab-btn active" onclick="filterPlans('musculacao', this)">
+                <i class="fa-solid fa-dumbbell"></i> Planos Musculação
+            </button>
+            <button class="plan-tab-btn" onclick="filterPlans('combos', this)">
+                <i class="fa-solid fa-fire"></i> Combos & Modalidades
+            </button>
+        </div>
+
+        <div class="grid-plans">
+            <!-- MUSCULAÇÃO: Mensalidade -->
+            <div class="plan-card" data-category="musculacao">
+                <div>
+                    <h3 class="plan-title">Mensalidade</h3>
+                    <p class="plan-subtitle">Flexibilidade total mês a mês</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 89,90 <small>/mês</small></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Musculação</span> <span class="freq-tag">Todo dia</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- MUSCULAÇÃO: Plano Família -->
+            <div class="plan-card" data-category="musculacao">
+                <div>
+                    <div class="plan-badge">Para Treinar Junto</div>
+                    <h3 class="plan-title">Plano Família</h3>
+                    <p class="plan-subtitle">Desconto especial para familiares</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 79,90 <small>/mês</small></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Musculação</span> <span class="freq-tag">Todo dia</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- MUSCULAÇÃO: Trimestral -->
+            <div class="plan-card" data-category="musculacao">
+                <div>
+                    <h3 class="plan-title">Trimestral</h3>
+                    <p class="plan-subtitle">3 meses de foco nos resultados</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 225,00 <small>/trimestre</small></div>
+                        <div class="plan-equiv">Equivalente a R$ 75,00/mês</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Musculação</span> <span class="freq-tag">Todo dia</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- MUSCULAÇÃO: Semestral -->
+            <div class="plan-card" data-category="musculacao">
+                <div>
+                    <h3 class="plan-title">Semestral</h3>
+                    <p class="plan-subtitle">6 meses de evolução constante</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 432,00 <small>/semestre</small></div>
+                        <div class="plan-equiv">Equivalente a R$ 72,00/mês</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Musculação</span> <span class="freq-tag">Todo dia</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- MUSCULAÇÃO: Anual -->
+            <div class="plan-card featured" data-category="musculacao">
+                <div>
+                    <div class="plan-badge">Melhor Custo-Benefício</div>
+                    <h3 class="plan-title">Anual</h3>
+                    <p class="plan-subtitle">12 meses com a menor mensalidade</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 839,88 <small>/ano</small></div>
+                        <div class="plan-equiv">Equivalente a R$ 69,99/mês</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Musculação</span> <span class="freq-tag">Todo dia</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- COMBOS: Hepta Dance -->
+            <div class="plan-card" data-category="combos" style="display: none;">
+                <div>
+                    <h3 class="plan-title">Hepta Dance</h3>
+                    <p class="plan-subtitle">Energia e diversão nas aulas de dança</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 50,00 <small>/mês</small></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Dança</span> <span class="freq-tag">2x na semana</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- COMBOS: Jiu-Jitsu -->
+            <div class="plan-card" data-category="combos" style="display: none;">
+                <div>
+                    <h3 class="plan-title">Jiu-Jitsu</h3>
+                    <p class="plan-subtitle">Arte suave, defesa pessoal e disciplina</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 99,90 <small>/mês</small></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Jiu-Jitsu</span> <span class="freq-tag">2x na semana</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- COMBOS: Hepta Power -->
+            <div class="plan-card" data-category="combos" style="display: none;">
+                <div>
+                    <h3 class="plan-title">Hepta Power</h3>
+                    <p class="plan-subtitle">Treino completo de força, cardio e dança</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 119,90 <small>/mês</small></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Musculação</span> <span class="freq-tag">Todo dia</span></li>
+                        <li><span><i class="fa-solid fa-check"></i> Funcional</span> <span class="freq-tag">Todo dia</span></li>
+                        <li><span><i class="fa-solid fa-check"></i> Dança</span> <span class="freq-tag">Todo dia</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- COMBOS: Hepta Green -->
+            <div class="plan-card" data-category="combos" style="display: none;">
+                <div>
+                    <h3 class="plan-title">Hepta Green</h3>
+                    <p class="plan-subtitle">Musculação, funcional e artes marciais</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 149,90 <small>/mês</small></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Musculação</span> <span class="freq-tag">Todo dia</span></li>
+                        <li><span><i class="fa-solid fa-check"></i> Funcional</span> <span class="freq-tag">Todo dia</span></li>
+                        <li><span><i class="fa-solid fa-check"></i> Jiu-Jitsu</span> <span class="freq-tag">Todo dia</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+
+            <!-- COMBOS: Hepta Full -->
+            <div class="plan-card featured" data-category="combos" style="display: none;">
+                <div>
+                    <div class="plan-badge">Acesso Total</div>
+                    <h3 class="plan-title">Hepta Full</h3>
+                    <p class="plan-subtitle">Todas as modalidades liberadas todos os dias</p>
+                    <div class="plan-price-box">
+                        <span class="plan-from">A partir de</span>
+                        <div class="plan-price">R$ 169,90 <small>/mês</small></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span><i class="fa-solid fa-check"></i> Musculação</span> <span class="freq-tag">Todo dia</span></li>
+                        <li><span><i class="fa-solid fa-check"></i> Funcional</span> <span class="freq-tag">Todo dia</span></li>
+                        <li><span><i class="fa-solid fa-check"></i> Dança</span> <span class="freq-tag">Todo dia</span></li>
+                        <li><span><i class="fa-solid fa-check"></i> Jiu-Jitsu</span> <span class="freq-tag">Todo dia</span></li>
+                    </ul>
+                </div>
+                <a href="https://heptafitacademia.sitesca.com/matricular?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-plan">Matricular</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grade de Aulas Coletivas -->
+    <section id="aulas-coletivas" class="schedule-section">
+        <div class="section-header">
+            <h2>GRADE DE <span>AULAS COLETIVAS</span></h2>
+            <p>Confira a programação semanal e escolha o seu melhor horário</p>
+        </div>
+
+        <div class="day-tabs">
+            <button class="tab-btn active" onclick="filterSchedule('todos', this)">Todos os Dias</button>
+            <button class="tab-btn" onclick="filterSchedule('segunda', this)">Segunda</button>
+            <button class="tab-btn" onclick="filterSchedule('terca', this)">Terça</button>
+            <button class="tab-btn" onclick="filterSchedule('quarta', this)">Quarta</button>
+            <button class="tab-btn" onclick="filterSchedule('quinta', this)">Quinta</button>
+            <button class="tab-btn" onclick="filterSchedule('sexta', this)">Sexta</button>
+            <button class="tab-btn" onclick="filterSchedule('sabado', this)">Sábado</button>
+        </div>
+
+        <div class="grid-grade" id="scheduleGrid">
+            <!-- Segunda -->
+            <div class="day-card" data-day="segunda">
+                <div class="day-title">Segunda-Feira</div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-music"></i> Aula de FitDance</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 1ª Turma — 18:30h</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 2ª Turma — 19:30h</div>
+                    <div class="class-prof">Prof° <span>Keelzinho</span></div>
+                </div>
+            </div>
+
+            <!-- Terça -->
+            <div class="day-card" data-day="terca">
+                <div class="day-title">Terça-Feira</div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-bolt"></i> Aula de Funcional</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 1ª Turma — 16:30h</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 2ª Turma — 17:30h</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 3ª Turma — 18:30h</div>
+                    <div class="class-prof">Prof° <span>Rafa</span></div>
+                </div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-hand-fist"></i> Aula de Jiu-Jitsu</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 19:30h — Kids</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 20:20h — Adulto</div>
+                    <div class="class-prof">Prof° <span>Guitão e Jéssica</span></div>
+                </div>
+            </div>
+
+            <!-- Quarta -->
+            <div class="day-card" data-day="quarta">
+                <div class="day-title">Quarta-Feira</div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-music"></i> Aula de FitDance</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 1ª Turma — 18:30h</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 2ª Turma — 19:30h</div>
+                    <div class="class-prof">Prof° <span>Keelzinho</span></div>
+                </div>
+            </div>
+
+            <!-- Quinta -->
+            <div class="day-card" data-day="quinta">
+                <div class="day-title">Quinta-Feira</div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-bolt"></i> Aula de Funcional</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 1ª Turma — 16:30h</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 2ª Turma — 17:30h</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 3ª Turma — 18:30h</div>
+                    <div class="class-prof">Prof° <span>Rafa</span></div>
+                </div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-hand-fist"></i> Aula de Jiu-Jitsu</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 19:30h — Kids</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 20:20h — Adulto</div>
+                    <div class="class-prof">Prof° <span>Guitão e Jéssica</span></div>
+                </div>
+            </div>
+
+            <!-- Sexta -->
+            <div class="day-card" data-day="sexta">
+                <div class="day-title">Sexta-Feira</div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-music"></i> Aula de FitDance</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 18:30h</div>
+                </div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-fire"></i> Aula de Ritmos</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 19:30h</div>
+                    <div class="class-prof">Prof° <span>Alisson Araújo</span></div>
+                </div>
+            </div>
+
+            <!-- Sábado -->
+            <div class="day-card" data-day="sabado">
+                <div class="day-title">Sábado</div>
+                <div class="class-block">
+                    <div class="class-name"><i class="fa-solid fa-bolt"></i> Aula de Funcional</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 1ª Turma — 08:00h</div>
+                    <div class="class-time"><i class="fa-regular fa-clock"></i> 2ª Turma — 09:00h</div>
+                    <div class="class-prof">Prof° <span>Rafa</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="motto-banner">
+            MOVIMENTO, ENERGIA E FOCO! <span>SEU MELHOR COMEÇA AQUI!</span>
+        </div>
+    </section>
+
+    <!-- Horários e Estrutura -->
+    <section id="horarios">
+        <div class="section-header">
+            <h2>HORÁRIOS & <span>ESTRUTURA</span></h2>
+            <p>Flexibilidade para você encaixar o treino na sua rotina</p>
+        </div>
+
+        <div class="info-split">
+            <div class="box-dark">
+                <h3><i class="fa-regular fa-clock"></i> Horário de Funcionamento</h3>
+                <div class="horario-item">
+                    <span>Segunda a Sexta</span>
+                    <span>06h às 23h</span>
+                </div>
+                <div class="horario-item">
+                    <span>Sábado</span>
+                    <span>07h às 15h</span>
+                </div>
+                <div class="horario-item">
+                    <span>Domingo</span>
+                    <span>Fechado</span>
+                </div>
+            </div>
+
+            <div class="box-dark">
+                <h3><i class="fa-solid fa-shield-halved"></i> Diferenciais HeptaFit</h3>
+                <ul class="estrutura-list">
+                    <li><i class="fa-solid fa-check"></i> Professores no salão</li>
+                    <li><i class="fa-solid fa-check"></i> Vestiários com chuveiro</li>
+                    <li><i class="fa-solid fa-check"></i> Aulas coletivas</li>
+                    <li><i class="fa-solid fa-check"></i> Ambiente motivador</li>
+                    <li><i class="fa-solid fa-check"></i> Planos a partir de R$ 50</li>
+                    <li><i class="fa-solid fa-check"></i> Convênios corporativos</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização -->
+    <section id="localizacao">
+        <div class="location-card">
+            <div class="rating-badge">
+                <i class="fa-solid fa-star"></i> 5,0 no Google Avaliações
+            </div>
+            <h3>VENHA FAZER UM TREINO EXPERIMENTAL!</h3>
+            <p class="address-text">
+                <i class="fa-solid fa-map-pin" style="color: var(--neon-green);"></i> 
+                Rua Pacaembu, 990 - Parque América / Parque Rio Grande, Rio Grande da Serra - SP, 09450-000
+            </p>
+            <div class="hero-buttons" style="justify-content: center; margin-bottom: 0;">
+                <a href="https://www.google.com/maps/search/?api=1&query=R.+Pacaembu,+990+-+Parque+Rio+Grande,+Rio+Grande+da+Serra+-+SP" target="_blank" class="btn-secondary">
+                    <i class="fa-solid fa-route"></i> Ver Rota no Google Maps
+                </a>
+                <a href="https://wa.me/5511966155137" target="_blank" class="btn-primary">
+                    <i class="fa-brands fa-whatsapp"></i> (11) 96615-5137
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://www.instagram.com/heptafitacademia/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/5511966155137" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p>© 2026 HeptaFit Academia • Rio Grande da Serra - SP. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5511966155137?text=Ol%C3%A1!%20Gostaria%20de%20informações%20sobre%20a%20HeptaFit%20Academia." target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function filterPlans(category, btn) {
+            document.querySelectorAll('.plan-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.plan-card');
+            cards.forEach(card => {
+                if (card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterSchedule(day, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.day-card');
+            cards.forEach(card => {
+                if (day === 'todos' || card.getAttribute('data-day') === day) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
